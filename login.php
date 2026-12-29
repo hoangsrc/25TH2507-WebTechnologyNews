@@ -16,7 +16,7 @@ $saved_username = isset($_COOKIE['remember_user']) ? $_COOKIE['remember_user'] :
 $username = isset($_POST['username']) ? trim($_POST['username']) : $saved_username;
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $password = trim($_POST['password']);
+    $password = ($_POST['password']);
     $remember = isset($_POST['remember']);
 
     if (empty($username) && empty($password)) {
@@ -43,18 +43,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $error = "Tài khoản '$username' đang bị tạm khóa (còn khoảng $time_left phút). Vui lòng liên hệ Admin để mở khóa!";
                 $err_field = 'username';
             } else {
-                if (password_verify($password, $user['password']) || $password === $user['password']) {
+                if (password_verify($password, $user['password'])) {
                     // Reset so lan sai
                     $stmt_reset = mysqli_prepare($conn, "UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = ?");
                     mysqli_stmt_bind_param($stmt_reset, "i", $user['id']);
                     mysqli_stmt_execute($stmt_reset);
 
                     if ($remember) {
-                        setcookie('remember_user', $username, time() + (86400 * 7), "/");
+                        setcookie('remember_user', $username, time() + (86400 * 7), "/", "", false, true);
                     } else {
-                        setcookie('remember_user', '', time() - 3600, "/");
+                        setcookie('remember_user', '', time() - 3600, "/", "", false, true);
                     }
 
+                    session_regenerate_id(true);
                     $_SESSION['admin'] = $user['username'];
                     $_SESSION['fullname'] = $user['fullname'];
                     $_SESSION['role'] = $user['role'];

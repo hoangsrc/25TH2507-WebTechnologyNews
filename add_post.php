@@ -8,7 +8,11 @@ if (!isset($_SESSION['admin'])) {
     exit();
 }
 
-$current_role = $_SESSION['role'] ?? 'editor';
+$current_role = $_SESSION['role'] ?? '';
+if (!in_array($current_role, ['admin', 'editor'], true)) {
+    http_response_code(403);
+    exit('Bạn không có quyền truy cập!');
+}
 $error = '';
 
 // Lay danh sach chuyen muc
