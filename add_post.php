@@ -140,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold small">Hình ảnh đại diện (Tối đa 2MB)</label>
                                         <input type="file" name="image" class="form-control" accept="image/*">
-                                        <small class="text-muted">Định dạng hỗ trợ: JPG, PNG, WEBP (Để trống sẽ dùng ảnh mặc định)</small>
+                                        <small class="text-muted">Định dạng hỗ trợ: JPG, JPEG, PNG, WEBP (Để trống sẽ dùng ảnh mặc định)</small>
                                     </div>
                                 </div>
 
